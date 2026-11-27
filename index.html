@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Eve bonita 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+    --rosa: #f5cbd6;
+    --rosa-fuerte: #df91aa;
+    --rosa-claro: #fff0f3;
+    --crema: #fffaf4;
+    --texto: #765563;
+    --blanco: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #fff8f4, #ffeaf0, #fff5ed);
+    font-family: 'Quicksand', sans-serif;
+    color: var(--texto);
+    overflow-x: hidden;
+}
+
+.fondo {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.corazon {
+    position: absolute;
+    bottom: -50px;
+    color: #e9a6bb;
+    opacity: 0.6;
+    animation: flotar linear infinite;
+}
+
+@keyframes flotar {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 0.6; }
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+.contenedor {
+    position: relative;
+    z-index: 1;
+    width: min(92%, 760px);
+    margin: auto;
+    padding: 45px 0 70px;
+    text-align: center;
+}
+
+.etiqueta {
+    display: inline-block;
+    background: #fff;
+    padding: 9px 19px;
+    border-radius: 30px;
+    color: #c27e96;
+    font-size: 12px;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 20px #dca4b522;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 12vw, 90px);
+    color: #c77e98;
+    font-weight: normal;
+    margin-top: 25px;
+}
+
+.subtitulo {
+    font-size: 15px;
+    color: #a77b89;
+    margin-top: 5px;
+    line-height: 1.8;
+}
+
+.gatitos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 30px auto;
+}
+
+.gatito {
+    font-size: 55px;
+    animation: brincar 2s ease-in-out infinite;
+}
+
+.gatito:nth-child(2) {
+    animation-delay: .3s;
+    font-size: 70px;
+}
+
+.gatito:nth-child(3) {
+    animation-delay: .6s;
+}
+
+@keyframes brincar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.separador {
+    color: #d99caf;
+    letter-spacing: 8px;
+    margin: 25px 0;
+}
+
+.mensaje-intro {
+    max-width: 540px;
+    margin: 0 auto;
+    font-size: 15px;
+    line-height: 2;
+    padding: 0 10px;
+    color: #896d78;
+}
+
+.flores {
+    position: relative;
+    height: 175px;
+    margin: 20px auto 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flor {
+    position: absolute;
+    font-size: 62px;
+    animation: balanceo 3s ease-in-out infinite;
+}
+
+.flor:nth-child(1) {
+    transform: translate(-75px, 20px) rotate(-15deg);
+}
+
+.flor:nth-child(2) {
+    transform: translate(0, -15px);
+    font-size: 80px;
+    animation-delay: .5s;
+}
+
+.flor:nth-child(3) {
+    transform: translate(75px, 20px) rotate(15deg);
+    animation-delay: 1s;
+}
+
+.flor:nth-child(4) {
+    transform: translate(-125px, 65px);
+    font-size: 35px;
+}
+
+.flor:nth-child(5) {
+    transform: translate(125px, 65px);
+    font-size: 35px;
+}
+
+@keyframes balanceo {
+    0%, 100% { margin-top: 0; }
+    50% { margin-top: -10px; }
+}
+
+.boton {
+    border: none;
+    outline: none;
+    background: linear-gradient(135deg, #e8a7bb, #d88ca7);
+    color: white;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 17px 30px;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px #d88ca744;
+    transition: .3s;
+}
+
+.boton:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 12px 25px #d88ca766;
+}
+
+.indicacion {
+    font-size: 12px;
+    color: #b38c99;
+    margin-top: 14px;
+}
+
+.carta {
+    display: none;
+    background: #fffdfb;
+    border: 1px solid #f5dce3;
+    border-radius: 24px;
+    padding: clamp(22px, 5vw, 42px);
+    margin: 35px auto 0;
+    max-width: 620px;
+    box-shadow: 0 15px 50px #c88ba51c;
+    text-align: left;
+    animation: aparecer .9s ease forwards;
+}
+
+.carta.visible {
+    display: block;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.carta h2 {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    font-weight: normal;
+    color: #c77e98;
+    margin-bottom: 22px;
+}
+
+.carta p {
+    font-size: 14px;
+    line-height: 2;
+    color: #806875;
+    margin-bottom: 16px;
+}
+
+.firma {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px !important;
+    color: #c77e98 !important;
+    margin-top: 25px;
+}
+
+.frase-final {
+    margin-top: 35px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+    color: #c77e98;
+}
+
+.pie {
+    margin-top: 35px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #bd929f;
+}
+
+@media(max-width: 480px) {
+    .contenedor {
+        padding-top: 35px;
+    }
+
+    .gatito {
+        font-size: 43px;
+    }
+
+    .gatito:nth-child(2) {
+        font-size: 57px;
+    }
+
+    .flores {
+        transform: scale(.85);
+    }
+
+    .carta p {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="fondo" id="fondo"></div>
+
+<main class="contenedor">
+
+    <span class="etiqueta">UN DETALLITO HECHO CON MUCHO AMOR</span>
+
+    <h1>¡Feliz cumpleaños, Eve!</h1>
+
+    <p class="subtitulo">
+        Hoy es un día tan bonito como tú. 🌷
+    </p>
+
+    <div class="gatitos">
+        <span class="gatito">🐱</span>
+        <span class="gatito">🐈</span>
+        <span class="gatito">🐱</span>
+    </div>
+
+    <div class="separador">♡ ───── ♡ ───── ♡</div>
+
+    <p class="mensaje-intro">
+        Para la niña que merece un mundo lleno de cosas bonitas.
+        Espero que hoy sonrías muchísimo, que te consientan,
+        que recibas muchos abrazos y que nunca olvides lo especial
+        que eres. Este pequeño espacio es solamente para ti. 💗
+    </p>
+
+    <div class="flores">
+        <span class="flor">🌼</span>
+        <span class="flor">🌸</span>
+        <span class="flor">🌷</span>
+        <span class="flor">🌺</span>
+        <span class="flor">🌼</span>
+    </div>
+
+    <button class="boton" onclick="abrirCarta()">
+        ABRE TU SORPRESA 💌
+    </button>
+
+    <p class="indicacion">Hay algo que quiero decirte...</p>
+
+    <section class="carta" id="carta">
+
+        <h2>Para mi Eve bonita</h2>
+
+        <p>
+            Primero que nada, feliz cumpleaños, mi niña. 💗
+            Deseo de todo corazón que esta nueva vuelta al sol
+            esté llena de momentos hermosos, sueños cumplidos,
+            tranquilidad y muchísimas razones para sonreír.
+        </p>
+
+        <p>
+            Quiero aprovechar este día para decirte algo que quizá
+            no siempre sé expresar de la mejor manera.
+            Sé que he cometido errores y que en ocasiones mis
+            acciones o mis palabras pudieron lastimarte.
+            No quiero hacer como si nada hubiera pasado ni
+            justificar lo que hice.
+        </p>
+
+        <p>
+            Perdóname por las veces que no te hice sentir querida
+            como mereces, por los momentos en los que pude haber
+            actuado mejor y por las ocasiones en las que mis
+            acciones no estuvieron a la altura de lo que siento
+            por ti.
+        </p>
+
+        <p>
+            No quiero prometerte que de un día para otro seré
+            perfecto, porque sé que eso no funciona así.
+            Pero sí quiero comprometerme a mejorar, a escucharte
+            más, a cuidar mis palabras, a pensar antes de actuar
+            y, sobre todo, a demostrarte con hechos que puedo
+            hacer las cosas de una manera diferente.
+        </p>
+
+        <p>
+            No quiero que mis disculpas se queden solamente en
+            palabras bonitas. Quiero que con el tiempo puedas
+            notar un cambio real en mí. Sé que recuperar la
+            confianza puede tomar tiempo y entiendo que no tengo
+            derecho a exigirte que todo esté bien inmediatamente.
+        </p>
+
+        <p>
+            Me importas muchísimo, Eve. Me encanta saber que
+            existes, compartir momentos contigo y tener la
+            oportunidad de hacerte sonreír. No quiero dar por
+            sentado todo lo bonito que tenemos ni dejar de
+            demostrarte lo importante que eres para mí.
+        </p>
+
+        <p>
+            Ojalá pueda seguir acompañándote en muchos cumpleaños
+            más, celebrar tus logros, abrazarte en tus días
+            difíciles y construir contigo recuerdos que algún
+            día podamos mirar con una sonrisa.
+        </p>
+
+        <p>
+            Hoy quiero que disfrutes muchísimo, que te sientas
+            amada, bonita y especial. Porque lo eres, incluso
+            en esos días en los que tú misma no lo notes.
+        </p>
+
+        <p>
+            Gracias por ser tú, por los momentos que hemos
+            compartido y por todo lo bonito que has traído
+            a mi vida.
+        </p>
+
+        <p>
+            Feliz cumpleaños, mi niña hermosa.
+            Te deseo todo lo bonito de este mundo. 🌷
+        </p>
+
+        <p class="firma">
+            Con muchísimo cariño, para Eve. 💗
+        </p>
+
+    </section>
+
+    <p class="frase-final">
+        Ojalá este sea el comienzo de muchos cumpleaños juntos.
+    </p>
+
+    <p class="pie">
+        HECHO CON AMOR, SOLAMENTE PARA TI ♡
+    </p>
+
+</main>
+
+<script>
+function crearCorazones() {
+    const fondo = document.getElementById("fondo");
+
+    setInterval(() => {
+        const corazon = document.createElement("span");
+
+        corazon.className = "corazon";
+        corazon.textContent = ["♡", "♥", "💕", "💗"][
+            Math.floor(Math.random() * 4)
+        ];
+
+        corazon.style.left = Math.random() * 100 + "%";
+        corazon.style.fontSize = (14 + Math.random() * 20) + "px";
+        corazon.style.animationDuration = (7 + Math.random() * 7) + "s";
+
+        fondo.appendChild(corazon);
+
+        setTimeout(() => {
+            corazon.remove();
+        }, 15000);
+
+    }, 650);
+}
+
+function abrirCarta() {
+    const carta = document.getElementById("carta");
+
+    carta.classList.add("visible");
+
+    carta.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    document.querySelector(".boton").textContent =
+        "TU CARTITA ESTÁ ABIERTA 💗";
+}
+
+crearCorazones();
+</script>
+
+</body>
+</html>
